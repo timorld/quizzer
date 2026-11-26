@@ -39,7 +39,7 @@ git pull
 
 ## Step 2 — Make the change using an AI coding agent
 
-Open the `quizzer` folder in [Claude Code](https://claude.ai/code) (or another AI coding tool like Cursor or Copilot). Describe what you want to change in plain English — the AI will find the right place in the code and make the edit for you.
+Open the `quizzer` folder in an AI coding tool approved for use at NVIDIA (for example Cursor or Copilot). Describe what you want to change in plain English — the AI will find the right place in the code and make the edit for you.
 
 Almost everything in this app lives in one file: **`scorm-builder.html`**.
 
