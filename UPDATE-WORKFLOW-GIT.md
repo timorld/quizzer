@@ -33,33 +33,64 @@ git push
 > `"Add review button to passed banner"`  
 > `"Fix hotspot image display in review"`
 
-### Step 3 — Pull on the server
-SSH into the server and run:
+### Step 3 — Wait a few minutes
+The server checks GitHub every 2 minutes and updates itself (see **Automatic updates** below). It copies `scorm-builder.html` and `assets/` into the public folder and restarts the API if anything in `server/` changed. You don't need to SSH in.
+
+To see what it did:
+
+```bash
+tail -20 ~/scorm-auto-update.log
+```
+
+---
+
+## Automatic updates
+
+`server/auto-update.sh` runs from cron on the server. On each run it:
+
+1. Fetches GitHub and stops right away if nothing changed.
+2. Pulls the new commits (fast-forward only; if someone edited files directly on the server, it stops and logs an error instead of overwriting them).
+3. Copies `scorm-builder.html` and `assets/` into `/var/www/scorm-quizzer/public/` and fixes permissions.
+4. Runs `npm install` if `server/package.json` changed, and `pm2 restart scorm-api` if anything in `server/` changed.
+
+It never touches `server/data/` or `server/.env`.
+
+### One-time setup (on the server)
 
 ```bash
 cd /var/www/scorm-quizzer
-git pull
+git pull                                   # gets auto-update.sh
+chmod +x server/auto-update.sh
+./server/auto-update.sh && tail ~/scorm-auto-update.log   # test run
+crontab -e
 ```
 
-### Step 4 — Restart (only if server.js changed)
-If you edited `server/server.js`, restart the app:
+Add this line, then save:
+
+```
+*/2 * * * * /var/www/scorm-quizzer/server/auto-update.sh
+```
+
+Set this up as the same user that runs `git pull` and `pm2` today (not root), so it uses the same GitHub access and the same pm2 process list.
+
+To turn it off, run `crontab -e` and delete or comment out the line.
+
+### Manual update (if you ever need it)
 
 ```bash
-pm2 restart scorm-api
+/var/www/scorm-quizzer/server/auto-update.sh
 ```
-
-You **don't** need to restart for changes to `scorm-builder.html` or asset files — they're served as static files and take effect immediately after `git pull`.
 
 ---
 
 ## Quick Reference
 
-| You changed | After `git pull`, do you need to restart? |
+| You changed | What the auto-update does |
 |---|---|
-| `scorm-builder.html` | No |
-| `assets/` | No |
-| `server/server.js` | **Yes** — `pm2 restart scorm-api` |
-| `server/package.json` | **Yes** — also run `npm install` first |
+| `scorm-builder.html` | Copies it to the public folder |
+| `assets/` | Copies it to the public folder |
+| `server/server.js` | Restarts `scorm-api` |
+| `server/package.json` | Runs `npm install`, then restarts `scorm-api` |
 
 ---
 
