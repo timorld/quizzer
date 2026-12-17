@@ -1152,16 +1152,13 @@ body.bank-tab-active .r-topbar{display:none}
 #modal-editor .type-opt{flex:0 0 auto;padding:8px 13px;border:1px solid var(--g150);border-radius:8px;background:#fff;font-size:13px;font-weight:600;color:var(--g600);cursor:pointer;font-family:inherit;transition:border-color .12s,background .12s,color .12s;text-align:center}
 #modal-editor .type-opt:hover{border-color:#c4c9d1;color:var(--text)}
 #modal-editor .type-opt.sel{border-color:var(--green);background:var(--green-lt);color:var(--green-600)}
-#modal-editor #lbl-interactive{position:relative;display:inline-flex;align-items:center;gap:7px}
-#modal-editor #lbl-interactive svg{width:13px;height:13px;transition:transform .15s}
-#modal-editor #lbl-interactive.menu-open svg{transform:rotate(180deg)}
-#modal-editor #interactive-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:194px;background:#fff;border:1px solid var(--g100);border-radius:10px;box-shadow:var(--sh-pop);padding:5px;z-index:300}
-#modal-editor #lbl-interactive.menu-open #interactive-menu{display:block}
-#modal-editor #interactive-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;border:1px solid transparent;border-radius:7px;background:none;color:var(--text);font-size:13px;font-weight:500;text-align:left;cursor:pointer;font-family:inherit}
-#modal-editor #interactive-menu button:hover{background:#f4f5f7}
-#modal-editor #interactive-menu button svg{width:15px;height:15px;color:var(--g500);flex:none}
-#modal-editor #interactive-menu button.on{background:var(--green-lt);color:var(--green-600)}
-#modal-editor #interactive-menu button.on svg{color:var(--green-600)}
+#modal-editor .type-row{flex-wrap:nowrap;align-items:center}
+#modal-editor .type-sep{width:1px;height:22px;background:var(--g150);margin:0 4px;flex:none}
+#modal-editor .type-sub{display:inline-flex;align-items:center;gap:3px;flex:none}
+#modal-editor .type-sub-opt{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid transparent;border-radius:8px;background:none;font-size:12.5px;font-weight:500;color:var(--g500);cursor:pointer;font-family:inherit;white-space:nowrap;transition:border-color .12s,background .12s,color .12s}
+#modal-editor .type-sub-opt svg{width:14px;height:14px;flex:none}
+#modal-editor .type-sub-opt:hover{background:#f4f5f7;color:var(--text)}
+#modal-editor .type-sub-opt.on{border-color:var(--green);background:var(--green-lt);color:var(--green-600);font-weight:600}
 /* Inputs / textareas */
 #modal-editor .form-input,#modal-editor .form-textarea,#modal-editor .form-select{padding:10px 13px;border:1px solid var(--g150);border-radius:8px;background:#fff;font-size:14px;color:var(--text);transition:border-color .12s,box-shadow .12s}
 #modal-editor .form-input:focus,#modal-editor .form-textarea:focus,#modal-editor .form-select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(118,185,0,.14)}
@@ -2311,14 +2308,11 @@ body.bank-tab-active .r-topbar{display:none}
         <div class="type-row">
           <button type="button" class="type-opt sel" id="lbl-single" onclick="setQType('single')">Single answer</button>
           <button type="button" class="type-opt" id="lbl-multiple" onclick="setQType('multiple')">Multiple answers</button>
-          <div id="lbl-interactive" class="type-opt" onclick="toggleInteractiveMenu(event)">
-            <span id="interactive-lbl-text">Interactive</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            <div id="interactive-menu" onclick="event.stopPropagation()">
-              <button type="button" id="lbl-matching"   onmousedown="setQType('matching')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg> Matching</button>
-              <button type="button" id="lbl-sequencing" onmousedown="setQType('sequencing')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="6" x2="20" y2="6"/><line x1="10" y1="12" x2="20" y2="12"/><line x1="10" y1="18" x2="20" y2="18"/><path d="M5 4.5h1V10"/></svg> Sequencing</button>
-              <button type="button" id="lbl-hotspot"    onmousedown="setQType('hotspot')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/></svg> Hotspot</button>
-            </div>
+          <span class="type-sep" aria-hidden="true"></span>
+          <div id="lbl-interactive" class="type-sub" role="group" aria-label="Interactive question types">
+            <button type="button" class="type-sub-opt" id="lbl-matching" onclick="setQType('matching')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg> Matching</button>
+            <button type="button" class="type-sub-opt" id="lbl-sequencing" onclick="setQType('sequencing')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="6" x2="20" y2="6"/><line x1="10" y1="12" x2="20" y2="12"/><line x1="10" y1="18" x2="20" y2="18"/><path d="M5 4.5h1V10"/></svg> Sequencing</button>
+            <button type="button" class="type-sub-opt" id="lbl-hotspot" onclick="setQType('hotspot')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/></svg> Hotspot</button>
           </div>
         </div>
       </div>
@@ -8057,23 +8051,16 @@ document.addEventListener('change', function(e) {
 
 function setQType(type) {
   APP.editorType = type;
-  // Close interactive menu
-  const wrap = document.getElementById('lbl-interactive');
-  if (wrap) wrap.classList.remove('menu-open');
   const isInteractive = type === 'matching' || type === 'sequencing' || type === 'hotspot';
   const isBasic = !isInteractive;
   // Highlight correct top-level button
   document.getElementById('lbl-single')?.classList.toggle('sel', type === 'single');
   document.getElementById('lbl-multiple')?.classList.toggle('sel', type === 'multiple');
-  document.getElementById('lbl-interactive')?.classList.toggle('sel', isInteractive);
-  // Highlight active dropdown item via .on class (styled by the modal CSS)
+  // Highlight the active secondary (interactive) type button
   ['matching','sequencing','hotspot'].forEach(t => {
     const btn = document.getElementById('lbl-' + t);
     if (btn) btn.classList.toggle('on', type === t);
   });
-  // Update interactive button label to show active subtype
-  const lblText = document.getElementById('interactive-lbl-text');
-  if (lblText) lblText.textContent = isInteractive ? ({matching:'Matching',sequencing:'Sequencing',hotspot:'Hotspot'}[type]) : 'Interactive';
   // Update the answer-options eyebrow hint based on single/multiple
   const optsLabel = document.getElementById('ed-opts-label');
   if (optsLabel) {
@@ -8097,24 +8084,6 @@ function setQType(type) {
   if (type === 'matching')   renderEdPairs();
   if (type === 'sequencing') renderEdSteps();
   if (type === 'hotspot')    edHsRender();
-}
-
-function toggleInteractiveMenu(e) {
-  if (e) e.stopPropagation();
-  const wrap = document.getElementById('lbl-interactive');
-  if (!wrap) return;
-  // Clear any legacy inline display style so the class-based CSS can show the menu
-  const menu = document.getElementById('interactive-menu');
-  if (menu) menu.style.removeProperty('display');
-  const opening = !wrap.classList.contains('menu-open');
-  wrap.classList.toggle('menu-open', opening);
-  if (opening) setTimeout(() => document.addEventListener('click', _intMenuCloser, { once:true }), 0);
-}
-function _intMenuCloser(ev) {
-  const wrap = document.getElementById('lbl-interactive');
-  if (!wrap) return;
-  if (wrap.contains(ev.target)) { setTimeout(() => document.addEventListener('click', _intMenuCloser, { once:true }), 0); return; }
-  wrap.classList.remove('menu-open');
 }
 
 // ── PAIRS EDITOR ──────────────────────────────────────
@@ -15654,8 +15623,6 @@ document.addEventListener('click', function(e) {
     const pop = document.getElementById('save-preset-popover');
     if (pop) pop.style.display = 'none';
   }
-  // The interactive type dropdown closes itself via _intMenuCloser inside
-  // toggleInteractiveMenu — no extra inline-style hiding needed here.
 });
 
 // ── QUESTION BANK EXPORT ──────────────────────────────────
