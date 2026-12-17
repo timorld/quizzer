@@ -34,7 +34,7 @@ git push
 > `"Fix hotspot image display in review"`
 
 ### Step 3 — Wait a few minutes
-The server checks GitHub every 2 minutes and updates itself (see **Automatic updates** below). It copies `scorm-builder.html` and `assets/` into the public folder and restarts the API if anything in `server/` changed. You don't need to SSH in.
+The server checks GitHub every 2 minutes and updates itself (see **Automatic updates** below). It pulls the new files (the site is served straight from the git folder) and restarts the API if anything in `server/` changed. You don't need to SSH in.
 
 To see what it did:
 
@@ -50,7 +50,7 @@ tail -20 ~/scorm-auto-update.log
 
 1. Fetches GitHub and stops right away if nothing changed.
 2. Pulls the new commits (fast-forward only; if someone edited files directly on the server, it stops and logs an error instead of overwriting them).
-3. Copies `scorm-builder.html` and `assets/` into `/var/www/scorm-quizzer/public/` and fixes permissions.
+3. The pull itself updates the site: `scorm-builder.html` and `assets/` are served straight from `/var/www/scorm-quizzer`. (If a separate `public/` folder exists there, it copies the files into it as well.)
 4. Runs `npm install` if `server/package.json` changed, and `pm2 restart scorm-api` if anything in `server/` changed.
 
 It never touches `server/data/` or `server/.env`.
@@ -87,8 +87,8 @@ To turn it off, run `crontab -e` and delete or comment out the line.
 
 | You changed | What the auto-update does |
 |---|---|
-| `scorm-builder.html` | Copies it to the public folder |
-| `assets/` | Copies it to the public folder |
+| `scorm-builder.html` | Live after the pull |
+| `assets/` | Live after the pull |
 | `server/server.js` | Restarts `scorm-api` |
 | `server/package.json` | Runs `npm install`, then restarts `scorm-api` |
 

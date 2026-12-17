@@ -42,14 +42,20 @@ fi
 
 CHANGED=$(git diff --name-only "$OLD" "$NEW")
 
-# Publish the static site (no --delete: files that only exist on the server stay)
-mkdir -p "$PUBLIC_DIR/assets"
-cp scorm-builder.html "$PUBLIC_DIR/" >>"$LOG_FILE" 2>&1 || log "ERROR: copying scorm-builder.html failed"
-cp -R assets/. "$PUBLIC_DIR/assets/" >>"$LOG_FILE" 2>&1 || log "ERROR: copying assets failed"
-chmod 644 "$PUBLIC_DIR/scorm-builder.html" 2>/dev/null
-find "$PUBLIC_DIR/assets" -type d -exec chmod 755 {} + 2>/dev/null
-find "$PUBLIC_DIR/assets" -type f -exec chmod 644 {} + 2>/dev/null
-log "Published site files"
+# Publish the static site. When there is no separate public folder, the Node
+# server serves scorm-builder.html and assets/ straight from the git folder, so
+# the pull above already made them live.
+if [ -d "$PUBLIC_DIR" ]; then
+  mkdir -p "$PUBLIC_DIR/assets"
+  cp scorm-builder.html "$PUBLIC_DIR/" >>"$LOG_FILE" 2>&1 || log "ERROR: copying scorm-builder.html failed"
+  cp -R assets/. "$PUBLIC_DIR/assets/" >>"$LOG_FILE" 2>&1 || log "ERROR: copying assets failed"
+  chmod 644 "$PUBLIC_DIR/scorm-builder.html" 2>/dev/null
+  find "$PUBLIC_DIR/assets" -type d -exec chmod 755 {} + 2>/dev/null
+  find "$PUBLIC_DIR/assets" -type f -exec chmod 644 {} + 2>/dev/null
+  log "Published site files to $PUBLIC_DIR"
+else
+  log "Site files updated in place (served from $REPO_DIR)"
+fi
 
 # API: reinstall dependencies / restart only when needed
 if echo "$CHANGED" | grep -qE '^server/package(-lock)?\.json$'; then
